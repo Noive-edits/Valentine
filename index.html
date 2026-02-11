@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine? ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+
+h1 { color: #ff4d6d; }
+p { color: #444; }
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.no { background: #bbb; color: #333; }
+.hidden { display: none; }
+
+.heart {
+  position: fixed;
+  font-size: 20px;
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh); }
+  100% { transform: translateY(110vh); }
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.gallery img {
+  opacity: 0;
+  transform: scale(0.7);
+  animation: pop 0.6s forwards;
+}
+
+@keyframes pop {
+  to { opacity: 1; transform: scale(1); }
+}
+
+video {
+  width: 100%;
+  border-radius: 15px;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <audio id="song" src="Modern Talking - Cheri Cheri Lady (Lyrics).mp3"></audio>
+
+  <img src="cfab909887df7917f0ad85879f7ccee3.jpg" alt="My Valentine">
+
+  <h1 id="title">Happy Valentine’s Day 💖</h1>
+  <p id="message">Miah, will you be my Valentine?</p>
+
+  <div class="buttons" id="buttons">
+    <button onclick="yesClicked()">Yes 💕</button>
+    <button class="no" onclick="moveNo(this)">No 🙃</button>
+  </div>
+
+  <button id="nextBtn" class="hidden" onclick="nextMessage()">Click me 💌</button>
+
+  <video id="vid" class="hidden" muted playsinline src="video.mp4"></video>
+
+  <div id="gallery" class="gallery hidden">
+    <img src="Screenshot 2025-11-08 163614.png">
+    <img src="Screenshot 2026-02-11 180224.png">
+    <img src="Screenshot 2025-12-13 164908.png">
+    <img src="WhatsApp Image 2025-07-22 at 22.09.03_c4c5f798.jpg">
+  </div>
+</div>
+
+<script>
+const messages = [
+ "You just made me the happiest person ever 🥹❤️",
+ "I’m so lucky to call you mine 💕",
+ "No matter the distance, I choose you 🌍",
+ "I love you endlessly, Miah 💘"
+];
+
+let i = 0;
+
+function yesClicked() {
+  document.getElementById("title").innerText = "YAYYY 💖";
+  document.getElementById("message").innerText = "I knew you’d say yes 😘";
+  document.getElementById("buttons").classList.add("hidden");
+  document.getElementById("nextBtn").classList.remove("hidden");
+
+  document.getElementById("song").play();
+
+  const vid = document.getElementById("vid");
+  vid.classList.remove("hidden");
+  vid.play();
+
+  const gallery = document.getElementById("gallery");
+  gallery.classList.remove("hidden");
+
+  gallery.querySelectorAll("img").forEach((img, idx) => {
+    img.style.animationDelay = `${idx * 0.2}s`;
+  });
+
+  for(let h=0; h<20; h++) createHeart();
+}
+
+function moveNo(btn) {
+  btn.style.position = "absolute";
+  btn.style.left = Math.random()*70 + "vw";
+  btn.style.top = Math.random()*70 + "vh";
+}
+
+function nextMessage() {
+  document.getElementById("message").innerText = messages[i];
+  i = (i + 1) % messages.length;
+  createHeart();
+}
+
+function createHeart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "❤️";
+  h.style.left = Math.random()*100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+</script>
+
+</body>
+</html>
